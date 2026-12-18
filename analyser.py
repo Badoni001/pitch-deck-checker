@@ -6,11 +6,11 @@ from typing import Optional
 
 @dataclass
 class Mention:
-    metric_type: str
-    page: int
-    raw_text: str
-    normalized_value: float
-    context_snippet: str
+    metric_type:str
+    page:int
+    raw_text:str
+    normalized_value:float
+    context_snippet:str
 
 
 def extract_pages(pdf_path: str) -> list[dict]:
@@ -28,7 +28,7 @@ def extract_pages(pdf_path: str) -> list[dict]:
 
     
 #Step 2: Number Normalization
-def normalize_number(num_str: str, suffix: Optional[str]) -> Optional[float]:
+def normalize_number(num_str: str,suffix: Optional[str]) -> Optional[float]:
 
     try:
         value = float(num_str.replace(",", "").strip())
@@ -36,13 +36,13 @@ def normalize_number(num_str: str, suffix: Optional[str]) -> Optional[float]:
         return None
 
     multipliers = {
-        "k": 1_000.0,
-        "m": 1_000_000.0,
-        "b": 1_000_000_000.0,
-        "lakh": 100_000.0,
-        "lakhs": 100_000.0,
-        "cr": 10_000_000.0,
-        "crore": 10_000_000.0,
+        "k":1000.0,
+        "m":1000_000.0,
+        "b":1000000_000.0,
+        "lakh":100000.0,
+        "lakhs":100000.0,
+        "cr":10000000.0,
+        "crore":10000000.0,
     }
 
     if suffix:
@@ -50,11 +50,11 @@ def normalize_number(num_str: str, suffix: Optional[str]) -> Optional[float]:
 
     return value
 
-def extract_mentions(pages: list[dict]) -> dict[str, list[Mention]]:
+def extract_mentions(pages: list[dict]) -> dict[str,list[Mention]]:
 
     grouped: dict[str, list[Mention]] = {
         "revenue": [],
-        "users": [],
+        "users":[],
         "funding_ask": [],
     }
 
@@ -98,7 +98,7 @@ def extract_mentions(pages: list[dict]) -> dict[str, list[Mention]]:
 
                 start = max(0, match.start() - 25)
                 end = min(len(text), match.end() + 25)
-                # Skip obvious slide/page number noise like "Page 1 of 2"
+                
                 snippet_lower = text[start:end].lower()
                 if "page " in snippet_lower and " of " in snippet_lower and normalized <= 10:
                     continue
