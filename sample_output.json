@@ -1,0 +1,70 @@
+{
+  "flags": [
+    {
+      "metric": "revenue",
+      "min_value": 310000,
+      "max_value": 540000,
+      "relative_diff_pct": 74.19,
+      "mentions": [
+        {
+          "metric_type": "revenue",
+          "page": 1,
+          "raw_text": "revenue (ARR): $310,000",
+          "normalized_value": 310000,
+          "context_snippet": "Current annual recurring revenue (ARR): $310,000. Active users on the pla"
+        },
+        {
+          "metric_type": "revenue",
+          "page": 1,
+          "raw_text": "revenue run rate listed in growth summary: $540,000",
+          "normalized_value": 540000,
+          "context_snippet": "9,800 users. Annualized revenue run rate listed in growth summary: $540,000. CloudScale AI — Pitch D"
+        }
+      ]
+    },
+    {
+      "metric": "users",
+      "min_value": 9800,
+      "max_value": 14200,
+      "relative_diff_pct": 44.9,
+      "mentions": [
+        {
+          "metric_type": "users",
+          "page": 1,
+          "raw_text": "users on the platform: 14,200",
+          "normalized_value": 14200,
+          "context_snippet": "(ARR): $310,000. Active users on the platform: 14,200 users. TEST INPUT DOCUMEN"
+        },
+        {
+          "metric_type": "users",
+          "page": 1,
+          "raw_text": "users reported in traction update: 9,800",
+          "normalized_value": 9800,
+          "context_snippet": "o quarters. Total active users reported in traction update: 9,800 users. Annualized revenue"
+        }
+      ]
+    },
+    {
+      "metric": "funding_ask",
+      "min_value": 900000,
+      "max_value": 1600000,
+      "relative_diff_pct": 77.78,
+      "mentions": [
+        {
+          "metric_type": "funding_ask",
+          "page": 2,
+          "raw_text": "raising a Seed round of $900,000",
+          "normalized_value": 900000,
+          "context_snippet": "ements & Appendix We are raising a Seed round of $900,000 to scale product engineer"
+        },
+        {
+          "metric_type": "funding_ask",
+          "page": 2,
+          "raw_text": "funding ask as $1.6M",
+          "normalized_value": 1600000,
+          "context_snippet": "cial summary lists total funding ask as $1.6M. Page Revenue Users Fund"
+        }
+      ]
+    }
+  ]
+}
