@@ -20,14 +20,14 @@ def extract_pages(pdf_path: str) -> list[dict]:
     #loop
     for page_num, page in enumerate(reader.pages, start =1):
 
-        #Step 1 (page extraction + text cleaning)
+        #(page extraction + text cleaning)
         raw = page.extract_text() or ""
         cleaned = " ".join(raw.split())
         pages.append({"page": page_num, "text": cleaned})
     return pages
 
     
-#Step 2: Number Normalization
+#Number Normalization
 def normalize_number(num_str: str,suffix: Optional[str]) -> Optional[float]:
 
     try:
